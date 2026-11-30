@@ -143,7 +143,7 @@ final class ClaimService
                 [$found['id'], $userId, $points, $status, $flags === [] ? null : implode('; ', $flags), $ip]
             );
             if ($status === 'approved') {
-                $this->ledger->add($userId, $points, 'claim', $product['name'] . ' box', $claimId);
+                $this->ledger->add($userId, $points, 'claim', 'Claimed: ' . $product['name'], $claimId);
             }
             $this->logAttempt($userId, $ip, $hint, $status);
 
@@ -194,7 +194,7 @@ final class ClaimService
                     (int) $claim['user_id'],
                     (int) $claim['points'],
                     'claim',
-                    $claim['product_name'] . ' box (approved after review)',
+                    'Claimed: ' . $claim['product_name'] . ' (approved after review)',
                     $claimId,
                     null,
                     $ownerId
