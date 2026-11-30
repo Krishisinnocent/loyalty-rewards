@@ -170,15 +170,8 @@ final class ClaimService
             }
             // Same lock order as claim(): customer first.
             $user = $db->one('SELECT status FROM users WHERE id = ? FOR UPDATE', [$owned['user_id']]);
-            $claim = $db->one(
-                'SELECT c.*, p.name AS product_name
-                 FROM claims c
-                 JOIN codes k ON k.id = c.code_id
-                 JOIN batches b ON b.id = k.batch_id
-                 JOIN products p ON p.id = b.product_id
-                 WHERE c.id = ? FOR UPDATE',
-                [$claimId]
-            );
+            // Lock only the claim, so reviews do not block batches or products.
+            $claim = $db->one('SELECT * FROM claims WHERE id = ? FOR UPDATE', [$claimId]);
             if ($claim['status'] !== 'pending') {
                 throw new DomainException('This claim has already been reviewed.');
             }
@@ -190,11 +183,18 @@ final class ClaimService
                 [$approve ? 'approved' : 'rejected', $ownerId, mb_substr($note, 0, 255), $claimId]
             );
             if ($approve) {
+                $productName = $db->value(
+                    'SELECT p.name FROM codes k
+                     JOIN batches b ON b.id = k.batch_id
+                     JOIN products p ON p.id = b.product_id
+                     WHERE k.id = ?',
+                    [$claim['code_id']]
+                );
                 $this->ledger->add(
                     (int) $claim['user_id'],
                     (int) $claim['points'],
                     'claim',
-                    'Claimed: ' . $claim['product_name'] . ' (approved after review)',
+                    'Claimed: ' . $productName . ' (approved after review)',
                     $claimId,
                     null,
                     $ownerId
