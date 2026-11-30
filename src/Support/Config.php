@@ -26,6 +26,11 @@ final class Config
             }
             self::$values[trim($key)] = $value;
         }
+        // The web tests point a temporary server at the test database.
+        $testDb = getenv('BOXPOINTS_TEST_DB');
+        if (is_string($testDb) && substr($testDb, -5) === '_test') {
+            self::$values['DB_NAME'] = $testDb;
+        }
     }
 
     public static function get(string $key, string $default = ''): string
