@@ -15,7 +15,7 @@
                 <?php foreach ($customers as $row): ?>
                     <tr>
                         <td><a href="<?= e(url('/owner/customer', ['id' => $row['id']])) ?>"><?= e($row['name']) ?></a></td>
-                        <td><?= e($row['email']) ?><small class="block"><?= e($row['phone']) ?></small></td>
+                        <td><span><?= e($row['email']) ?><small class="block"><?= e($row['phone']) ?></small></span></td>
                         <td class="num"><?= (int) $row['boxes'] ?></td>
                         <td class="num"><?= points((int) $row['balance']) ?></td>
                         <td><?= e(nice_date($row['created_at'])) ?></td>

@@ -61,7 +61,7 @@ $rate = $summary['activated'] > 0 ? round($summary['claimed'] / $summary['activa
                         <tr>
                             <td><?= e($product['name']) ?></td>
                             <td class="num"><?= $claimed ?> / <?= $activated ?></td>
-                            <td class="meter"><progress max="100" value="<?= $share ?>"></progress> <span><?= $share ?>%</span></td>
+                            <td class="meter"><span><progress max="100" value="<?= $share ?>"></progress> <?= $share ?>%</span></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>

@@ -54,6 +54,21 @@ window.addEventListener('pageshow', () => {
     document.querySelectorAll('button[data-busy]').forEach((b) => { b.disabled = false; delete b.dataset.busy; });
 });
 
+// Label table cells with their column name for the stacked phone layout.
+document.querySelectorAll('main table').forEach((table) => {
+    const headings = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach((row) => {
+        [...row.cells].forEach((cell, index) => { cell.dataset.label = headings[index] || ''; });
+    });
+    table.classList.add('stack-rows');
+});
+
+// On narrow screens, start the chart at today and show the current menu item.
+document.querySelectorAll('[data-chart] .scroll').forEach((box) => { box.scrollLeft = box.scrollWidth; });
+const menu = document.querySelector('.sidebar nav');
+const currentLink = menu?.querySelector('[aria-current]');
+if (currentLink) menu.scrollLeft = currentLink.offsetLeft - menu.offsetLeft - 16;
+
 // Chart tooltip, for mouse and keyboard.
 document.querySelectorAll('[data-chart]').forEach((chart) => {
     const tip = chart.querySelector('.tip');

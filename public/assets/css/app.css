@@ -129,7 +129,7 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 /* Home: the carton is the one big illustration */
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 1.5rem 3rem; }
 .hero h1 { font-size: clamp(2.7rem, 6vw, 4.4rem); line-height: .98; }
-.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34rem; }
+.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34rem; margin-block: 1.2rem 1.4rem; }
 .carton { position: relative; margin: 0; padding: 3.2rem 1.8rem 1.2rem; background: var(--kraft) repeating-linear-gradient(90deg, rgb(90 55 15 / 9%) 0 2px, transparent 2px 9px); border-radius: 4px; box-shadow: 14px 14px 0 var(--kraft-deep); }
 .tape { position: absolute; inset: 0 38% auto; height: 3.4rem; background: rgb(255 197 51 / 85%); }
 .label { position: relative; background: #fffdf8; padding: 1.3rem; border: 2px solid var(--ink); transform: rotate(-1.5deg); }
@@ -158,7 +158,7 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .slip form { display: grid; gap: .7rem; }
 .code-input { width: 100%; font: 500 clamp(1.25rem, 5vw, 2rem) var(--mono); text-align: center; text-transform: uppercase; letter-spacing: .06em; padding: .8rem .4rem; border: 2px solid var(--ink); }
 .code-input::placeholder { color: #a9aebb; }
-.stamp { border: 4px double currentColor; border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1.1rem; background: #fffdf8; transform: rotate(-1deg); animation: stamp .35s cubic-bezier(.2, 1.4, .5, 1) both; }
+.stamp { border: 3px solid currentColor; border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1.1rem; background: #fffdf8; transform: rotate(-1deg); animation: stamp .35s cubic-bezier(.2, 1.4, .5, 1) both; }
 .stamp strong { display: block; font: 700 2rem/1.1 var(--display); }
 .stamp span { color: var(--ink); }
 .stamp-good { color: var(--good); }
@@ -177,7 +177,7 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .voucher { font-size: 1.05rem; background: var(--warn-pale); padding: .1rem .45rem; border-radius: 4px; color: var(--ink); white-space: nowrap; }
 
 /* Owner workspace */
-.owner { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+.owner { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--ink) 15rem, var(--floor) 15rem); }
 .sidebar { background: var(--ink); color: #fff; padding: 1.2rem .8rem; display: flex; flex-direction: column; gap: 1.2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .sidebar .brand { padding-inline: .5rem; }
 .sidebar nav { display: grid; gap: .15rem; }
@@ -259,13 +259,24 @@ details summary { cursor: pointer; color: var(--blue); font-weight: 500; margin-
     .hero { gap: 2rem; }
     .carton { margin-right: 14px; }
     h1 { font-size: 2.1rem; }
-    .owner { display: block; }
+    .owner { display: block; background: var(--floor); }
     .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; border-bottom: 5px solid var(--yellow); }
     .sidebar nav { order: 3; display: flex; overflow-x: auto; width: 100%; }
     .sidebar nav a { white-space: nowrap; }
     .signout { margin: 0; }
     .record { grid-template-columns: minmax(0, 1fr); }
     .record-side { text-align: left; }
+}
+/* On phones each table row becomes a small card, so nothing is cut off. */
+@media (max-width: 600px) {
+    .topnav a:not(.btn) { padding-inline: .5rem; }
+    table.stack-rows thead { position: absolute; left: -999rem; }
+    table.stack-rows, table.stack-rows tbody, table.stack-rows tr, table.stack-rows td { display: block; width: 100%; }
+    table.stack-rows tr { padding-block: .6rem; border-bottom: 1px solid var(--line); }
+    table.stack-rows tr:last-child { border-bottom: 0; }
+    table.stack-rows td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .15rem 0; border: 0; text-align: right; overflow-wrap: anywhere; }
+    table.stack-rows td::before { content: attr(data-label); color: var(--ink-soft); font-weight: 600; font-size: .9rem; text-align: left; flex: 0 0 auto; }
+    table.stack-rows .meter progress { width: 4.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }

@@ -11,10 +11,10 @@
                     <td><?= e($claim['product_name']) ?></td>
                     <td><code><?= e($claim['code_hint']) ?></code></td>
                     <td class="num"><?= points((int) $claim['points']) ?></td>
-                    <td><?= badge($claim['status']) ?>
+                    <td><span><?= badge($claim['status']) ?>
                         <?php if ($claim['status'] === 'rejected' && $claim['review_note']): ?>
                             <small class="block"><?= e($claim['review_note']) ?></small>
-                        <?php endif; ?>
+                        <?php endif; ?></span>
                     </td>
                 </tr>
             <?php endforeach; ?>

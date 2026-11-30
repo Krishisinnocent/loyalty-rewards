@@ -47,8 +47,8 @@
                         <td><?= e($row['name']) ?></td>
                         <td class="num"><?= points((int) $row['points_spent']) ?></td>
                         <td><?= e(nice_date($row['created_at'])) ?></td>
-                        <td><?= badge($row['status']) ?>
-                            <?php if ($row['status'] === 'cancelled'): ?><small class="block"><?= e($row['note']) ?> (points returned)</small><?php endif; ?>
+                        <td><span><?= badge($row['status']) ?>
+                            <?php if ($row['status'] === 'cancelled'): ?><small class="block"><?= e($row['note']) ?> (points returned)</small><?php endif; ?></span>
                         </td>
                     </tr>
                 <?php endforeach; ?>
