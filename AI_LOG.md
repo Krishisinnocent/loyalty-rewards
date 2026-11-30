@@ -3,10 +3,11 @@
 **Tool:** Claude (Anthropic), working in a Linux workspace with PHP 8.3 and
 MariaDB 10.11.
 
-**How it was directed:** one opening prompt with the assignment PDF. The AI then
-made the design choices, wrote the code and ran its own checks. In entries 2 to 8
-the "interaction" is a step or check inside that session, and the mistakes were
-noticed by those checks. Changes I direct afterwards go in the last section.
+**How it was directed:** an opening prompt with the assignment PDF, sent again
+later the same day, when the AI reviewed and finished the existing build. The AI
+made the design choices, wrote the code and ran its own checks. In entries 2 to 9
+the "interaction" is a step or check by the AI, and the mistakes were noticed by
+those checks. Changes I direct afterwards go in the last section.
 
 ## 1. Opening prompt
 
@@ -87,6 +88,20 @@ in `ASSUMPTIONS.md`.
 
 XAMPP's SQL mode can be more lenient than the test server's, so invalid values
 might be silently changed. The connection now sets strict mode itself.
+
+## 9. Wrong: phone layouts that had already been marked as passing
+
+- **What the AI wrote:** on phones, "Sign out" and the "All" tab wrapped onto
+  extra lines, and three summary figures left an empty grey box. The manual test
+  for 375 px was marked as passed, because it only looked for sideways scrolling
+  and unreadable tables.
+- **How it was noticed:** when the prompt was sent again, the AI took new
+  screenshots of every page and looked at them.
+- **Fix:** CSS only. "Sign out" sits beside the logo, tabs are tighter and the
+  summary boxes stretch to fill the row.
+- **Also checked:** all PHP files parse and the app classes load on PHP 8.0.30.
+  Removing the customer lock made the race test of entry 3 fail in 4 of 5 runs.
+- **Commit:** `fix: tidier phone layout for the header, tabs and summary figures`
 
 ## My own interactions
 

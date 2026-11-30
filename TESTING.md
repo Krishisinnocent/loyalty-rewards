@@ -15,6 +15,9 @@ Run `test.bat`, or `php tests/run.php`, with MySQL running.
 | `WebTest.php` | 10 | Security headers, role access, CSRF, session ID change, blocking, escaping, hostile input, private files, CSV safety |
 | `AppTest.php` | 1 | Every controller loads and every route is valid |
 
+All PHP files also parse, and the application classes load, on PHP 8.0.30 (the
+oldest supported version). The full tests were not run on 8.0.
+
 Parallel tests start real separate PHP processes. They were checked by removing
 a row lock on purpose and confirming a failure (see `AI_LOG.md`, entry 3).
 Timing decides whether a race appears, so such a check can occasionally miss.
