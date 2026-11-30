@@ -33,6 +33,8 @@ final class Database
         ]);
         // Keep NOW() in MySQL on the same clock as PHP.
         $pdo->exec("SET time_zone = '" . date('P') . "'");
+        // XAMPP is lenient by default; make bad data an error on every machine.
+        $pdo->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'");
         // Every read inside a transaction sees the latest committed data.
         $pdo->exec('SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED');
         return new self($pdo);
