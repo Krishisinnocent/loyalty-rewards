@@ -19,3 +19,4 @@ spl_autoload_register(static function (string $class): void {
 
 \App\Support\Config::load(BASE_PATH . '/.env');
 date_default_timezone_set(\App\Support\Config::get('APP_TIMEZONE', 'Asia/Kolkata'));
+require __DIR__ . '/helpers.php';
