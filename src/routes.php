@@ -32,7 +32,7 @@ return [
 
     'GET /owner' => [Owner::class, 'dashboard', 'owner'],
     'GET /owner/security' => [Owner::class, 'security', 'owner'],
-    'GET /owner/activity' => [Owner::class, 'audit', 'owner'],
+    'GET /owner/activity' => [Owner::class, 'activityLog', 'owner'],
 
     'GET /owner/products' => [Catalog::class, 'products', 'owner'],
     'POST /owner/products' => [Catalog::class, 'saveProduct', 'owner'],

@@ -39,7 +39,7 @@ final class OwnerController extends Controller
         ], 'owner');
     }
 
-    public function audit(): void
+    public function activityLog(): void
     {
         $pager = $this->paginate((int) $this->db->value('SELECT COUNT(*) FROM audit_log'), 30);
         View::render('owner/audit', [
