@@ -193,8 +193,8 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .queue-item:hover { border-color: var(--blue); color: var(--ink); }
 .queue-item strong { font: 700 2.4rem/1 var(--display); }
 .queue-item.is-waiting { background: var(--warn-pale); border-color: var(--yellow); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 1.5rem; }
-.stats > div { background: var(--paper); padding: 1rem 1.2rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 1.5rem; }
+.stats > div { flex: 1 1 9rem; background: var(--paper); padding: 1rem 1.2rem; }
 .stats dt { font-weight: 600; color: var(--ink-soft); font-size: .95rem; }
 .stats dd { margin: 0; font: 700 2.4rem/1.15 var(--display); }
 .stats dd.sub { font: 400 .9rem/1.4 var(--body); color: var(--ink-soft); }
@@ -270,6 +270,10 @@ details summary { cursor: pointer; color: var(--blue); font-weight: 500; margin-
 /* On phones each table row becomes a small card, so nothing is cut off. */
 @media (max-width: 600px) {
     .topnav a:not(.btn) { padding-inline: .5rem; }
+    /* Sign out sits beside the logo, so the links stay on one row. */
+    .topbar-row { position: relative; }
+    .topnav form { position: absolute; top: .95rem; right: 0; }
+    .tabs a { padding-inline: .55rem; }
     table.stack-rows thead { position: absolute; left: -999rem; }
     table.stack-rows, table.stack-rows tbody, table.stack-rows tr, table.stack-rows td { display: block; width: 100%; }
     table.stack-rows tr { padding-block: .6rem; border-bottom: 1px solid var(--line); }
