@@ -18,8 +18,14 @@ final class RewardService
         $this->ledger = new PointsLedger($db);
     }
 
-    /** Creates a reward, or updates it when $id is given. */
-    public function save(?int $id, string $name, string $description, int $cost, int $stock, bool $active): int
+    /**
+     * Creates a reward, or updates it when $id is given.
+     *
+     * @param int|null $stockSeen Stock shown on the owner's form. If customers
+     *                            redeemed since then, the save is refused so an
+     *                            old figure cannot overwrite the new one.
+     */
+    public function save(?int $id, string $name, string $description, int $cost, int $stock, bool $active, ?int $stockSeen = null): int
     {
         $name = trim($name);
         $description = trim($description);
@@ -42,10 +48,21 @@ final class RewardService
                 $values
             );
         }
-        $this->db->run(
-            'UPDATE rewards SET name = ?, description = ?, points_cost = ?, stock = ?, is_active = ? WHERE id = ?',
-            array_merge($values, [$id])
-        );
+        $this->db->transaction(function (Database $db) use ($id, $values, $stockSeen): void {
+            $current = $db->one('SELECT stock FROM rewards WHERE id = ? FOR UPDATE', [$id]);
+            if ($current === null) {
+                throw new DomainException('Reward not found.');
+            }
+            if ($stockSeen !== null && (int) $current['stock'] !== $stockSeen) {
+                throw new DomainException(
+                    "Stock changed to {$current['stock']} while you were editing. Nothing was saved. Check the figure and save again."
+                );
+            }
+            $db->run(
+                'UPDATE rewards SET name = ?, description = ?, points_cost = ?, stock = ?, is_active = ? WHERE id = ?',
+                array_merge($values, [$id])
+            );
+        });
         return $id;
     }
 

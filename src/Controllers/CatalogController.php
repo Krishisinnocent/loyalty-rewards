@@ -62,7 +62,9 @@ final class CatalogController extends Controller
                 Request::post('description'),
                 $cost,
                 $stock,
-                Request::post('is_active') === '1'
+                Request::post('is_active') === '1',
+                // Required when editing; -1 never matches, so a missing value is refused.
+                $id === null ? null : (Request::postInt('stock_seen') ?? -1)
             );
             $this->audit($id === null ? 'reward.create' : 'reward.update', trim($name) . ", $cost points, stock $stock");
             return 'Reward saved.';

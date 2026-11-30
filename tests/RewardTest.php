@@ -94,6 +94,18 @@ test('the last item in stock goes to only one customer', function () use ($token
     equals(0, (int) $db->value('SELECT stock FROM rewards'));
 });
 
+test('an old owner form cannot overwrite stock changed by a redemption', function () use ($token): void {
+    $db = reset_database();
+    $f = fixtures($db);
+    (new ClaimService($db))->claim($f['alice'], $f['codes'][0], '10.0.0.2');
+    $rewards = new RewardService($db);
+    $rewards->redeem($f['alice'], $f['reward'], $token());
+    refused(fn () => $rewards->save($f['reward'], 'Mug', 'New text', 100, 3, true, 3), 'Stock changed');
+    equals(2, (int) $db->value('SELECT stock FROM rewards'));
+    $rewards->save($f['reward'], 'Mug', 'New text', 100, 10, true, 2);
+    equals(10, (int) $db->value('SELECT stock FROM rewards'));
+});
+
 test('manual adjustments need a reason and cannot go below zero', function (): void {
     $db = reset_database();
     $f = fixtures($db);
