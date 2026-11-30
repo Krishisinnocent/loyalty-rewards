@@ -1,0 +1,1 @@
+<svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 2 30 9v14l-14 7L2 23V9z" fill="#c9995c"/><path d="M16 16 30 9v14l-14 7z" fill="#a87a42"/><path d="m7 6.5 14 7v6l-3-1.5-3 3v-6L2 9z" fill="#ffc533"/></svg>
